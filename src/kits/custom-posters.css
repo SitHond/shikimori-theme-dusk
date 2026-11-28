@@ -1,0 +1,68 @@
+/* ===== kits/custom-posters =====
+   свои постеры: --show-default и --custom-image на ссылке персонажа, аниме или манги.
+   имена переменных и значения по умолчанию — как в SHIKIMORI: Custom Posters, MIT (c) grin3671
+   (css-club), поэтому готовые наборы пользователей работают без дополнительного импорта.
+
+   пример для «Внешнего вида сайта» (путь — из ссылки карточки; дефис после id обязателен: без него characters/1 совпадёт и с characters/11):
+   @media screen and (min-width: 1px) {
+     [href*="characters/184947-"] { --show-default: 0; --custom-image: url("https://…/poster.jpg"); }
+   }
+   ещё есть --custom-settings (center top / cover), --custom-image-ratio, --custom-images-radius. */
+
+@media screen and (min-width: 1px) {
+    /* карточки: каталог, избранное в профиле, персонажи тайтла */
+    .b-catalog_entry > .cover .image-cutter {
+        background: var(--custom-image, none) var(--custom-settings, center top / cover) no-repeat;
+        border-radius: var(--custom-images-radius, 0);
+    }
+
+    .b-catalog_entry > .cover .image-cutter img,
+    .b-catalog_entry-tooltip > .entry-tooltip_container > a img {
+        opacity: var(--show-default, 1);
+        aspect-ratio: var(--custom-image-ratio, auto);
+    }
+
+    /* подсказка: фон на picture, он ровно по размеру постера */
+    .b-catalog_entry-tooltip > .entry-tooltip_container > a > picture {
+        display: block;
+        background: var(--custom-image, none) var(--custom-settings, center top / cover) no-repeat;
+        border-radius: var(--custom-images-radius, 0);
+    }
+
+    .b-catalog_entry-tooltip > .entry-tooltip_container > a > picture > img {
+        vertical-align: top;
+    }
+
+    /* коллекции: картинка слоем поверх, чтобы спойлеры и 18+ размывались, как обычные постеры */
+    .b-collection-topic > .inner .collection-row .cover .image-cutter {
+        background: none;
+    }
+
+    .b-collection-topic > .inner .collection-row .cover .image-cutter::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: var(--custom-image, none) var(--custom-settings, center top / cover) no-repeat;
+        border-radius: var(--custom-images-radius, 0);
+    }
+
+    .b-collection-topic > .inner .collection-row.is-censored .cover .image-cutter::before {
+        filter: var(--custom-images-filter-censored, blur(7px) grayscale(.25));
+        transition: filter var(--custom-images-filter-transition, .5s);
+    }
+
+    .b-collection-topic > .inner .collection-row.is-spoilers .cover .image-cutter::before {
+        filter: var(--custom-images-filter-spoilers, var(--custom-images-filter-censored, blur(10px) grayscale(.75)));
+        transition: filter var(--custom-images-filter-transition, .5s);
+    }
+
+    .b-collection-topic > .inner .collection-row:is(.is-censored, .is-spoilers) .cover:active .image-cutter::before {
+        filter: var(--custom-images-filter-disabled, blur(0) grayscale(0));
+    }
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .b-collection-topic > .inner .collection-row:is(.is-censored, .is-spoilers) .cover:hover .image-cutter::before {
+        filter: var(--custom-images-filter-disabled, blur(0) grayscale(0));
+    }
+}

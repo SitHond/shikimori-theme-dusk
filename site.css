@@ -1,9 +1,9 @@
-/* shiki dusk v0.3.3 — тема и обновления: https://github.com/SitHond/shikimori-theme-dusk */
+/* shiki dusk v0.4.0 — тема и обновления: https://github.com/SitHond/shikimori-theme-dusk */
 /* Тёмный редактор кода в настройках. Эта строка нужна здесь: внутри файлов темы Шикимори её вырезает. */
 @import url("https://css-club.web.app/css/CodeMirror_dark.css");
 
 /* Тема. Шикимори обрабатывает только ~6 первых @import — не добавляйте лишних выше */
-@import url("https://raw.githubusercontent.com/SitHond/shikimori-theme-dusk/v0.3.3/css/part_01.css");
+@import url("https://raw.githubusercontent.com/SitHond/shikimori-theme-dusk/v0.4.0/css/part_01.css");
 
 /* ===================== Палитра ===================== */
 /* Фиолетовые сумерки + тёплый свет лампы. Всё остальное тема считает сама.
@@ -40,3 +40,14 @@
     --text-3: 143, 134, 157;        /* даты, подписи */
   }
 }
+
+/* ===================== Свои постеры ===================== */
+/* Уберите знаки комментария, подставьте путь из адреса ссылки на карточке (с дефисом после ID) и ссылку на картинку (без символа @).
+   Нужны обе строки; на каждый постер — свой блок.
+@media screen and (min-width: 1px) {
+  [href*="characters/184947-"] {
+    --show-default: 0;
+    --custom-image: url("https://example.com/poster.jpg");
+  }
+}
+*/

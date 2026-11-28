@@ -24,5 +24,6 @@ pages/catalog.css
 pages/lists.css
 pages/achievements.css
 pages/moderation.css
+kits/custom-posters.css
 layout/footer.css
 overrides/late.css

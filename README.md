@@ -39,7 +39,7 @@
 
 ## Overview
 
-A dark theme for [ShikiRIP](https://shiki.rip) and [Shiki](https://shikimori.io): violet dusk, a warm lamp glow under the cursor and cool blue accents. Works on desktop and mobile and installs as a single style in the site's appearance settings. Current version: **v0.3.3**.
+A dark theme for [ShikiRIP](https://shiki.rip) and [Shiki](https://shikimori.io): violet dusk, a warm lamp glow under the cursor and cool blue accents. Works on desktop and mobile and installs as a single style in the site's appearance settings. Current version: **v0.4.0**.
 
 <table>
   <tr>
@@ -71,19 +71,19 @@ A dark theme for [ShikiRIP](https://shiki.rip) and [Shiki](https://shikimori.io)
 ### Download
 
 1. Open your profile → «Настройки» (Settings) → «Внешний вид сайта» (Site appearance).
-2. Open the [site.css](https://github.com/SitHond/shikimori-theme-dusk/blob/v0.3.3/site.css) file, copy it **in full** (the copy button above the code on the right) and paste it into the style field, replacing what was there.
+2. Open the [site.css](https://github.com/SitHond/shikimori-theme-dusk/blob/v0.4.0/site.css) file, copy it **in full** (the copy button above the code on the right) and paste it into the style field, replacing what was there.
 3. Click «Сохранить» (Save) and reload the page (Ctrl+Shift+R; on a phone, a cache-bypassing reload if available).
 
 The key parts of site.css are two import lines and the palette block («Палитра»):
 
 ```css
 @import url("https://css-club.web.app/css/CodeMirror_dark.css");
-@import url("https://raw.githubusercontent.com/SitHond/shikimori-theme-dusk/v0.3.3/css/part_01.css");
+@import url("https://raw.githubusercontent.com/SitHond/shikimori-theme-dusk/v0.4.0/css/part_01.css");
 ```
 
 ### Updating
 
-When a new version is out, replace `v0.3.3` in the `@import` line with the new number from the [Releases](https://github.com/SitHond/shikimori-theme-dusk/releases) page. Your palette, if you changed it, stays as is.
+When a new version is out, replace `v0.4.0` in the `@import` line with the new number from the [Releases](https://github.com/SitHond/shikimori-theme-dusk/releases) page. Your palette, if you changed it, stays as is.
 
 ### Build from source
 
@@ -162,6 +162,25 @@ Paste this block at the very end of your style (or use it to replace the values 
 
 The image link must not contain the `@` character, or the site strips it. If text is hard to read, increase `--bg-dim`.
 
+### Your own posters
+
+Replace the poster of a character, anime or manga on cards, in favourites, collections and tooltips. No extra `@import` is needed. Add this at the very end of your style, one block per poster:
+
+```css
+@media screen and (min-width: 1px) {
+  [href*="characters/184947-"] {
+    --show-default: 0;
+    --custom-image: url("https://example.com/poster.jpg");
+  }
+}
+```
+
+- Right-click the card, copy the link address and take the path with the ID: `/characters/184947-frieren` → `characters/184947-`. Keep the trailing hyphen, otherwise `characters/1` also matches `characters/11` and `characters/186`.
+- Titles work the same way (`animes/…-`, `mangas/…-`), but the card link may have a letter before the ID that the page address lacks: `animes/z121-`. Copy it as is.
+- `--show-default: 0` hides the original poster, `--custom-image` sets the new one. Both lines are required.
+- Optional: `--custom-settings` (position / size, `center top / cover` by default), `--custom-image-ratio`, `--custom-images-radius`.
+- The large poster on the character or title page itself is not replaced.
+
 ## Troubleshooting
 
 **The theme didn't load or the old one is still there.** Reload the page with a cache bypass (Ctrl+Shift+R). If the site says «Не удалось импортировать» (import failed), open the [style cache reset](https://shiki.rip/tests/reset_styles_cache), paste the link from the message there, save the style again and reload the page.
@@ -219,6 +238,8 @@ Contributions, suggestions, and feedback are welcome.
 ## Acknowledgements
 
 The repository layout — modules, building in parts and emulating the site's filter — follows the [shiki glass](https://github.com/Hikisey/shikimori-theme) theme by [Hikisey](https://github.com/Hikisey).
+
+Custom posters use the variables of SHIKIMORI: Custom Posters by grin3671 (MIT). Thanks to Hikkanadze for the report.
 
 ---
 

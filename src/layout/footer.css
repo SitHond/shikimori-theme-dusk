@@ -4,7 +4,7 @@
 @media screen and (min-width: 1px) {
     :root {
         --theme-name: "shiki dusk";
-        --theme-version: "0.3.3";
+        --theme-version: "0.4.0";
     }
 
     .l-footer {

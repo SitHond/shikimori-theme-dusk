@@ -13,6 +13,7 @@
 | каркас | `layout/page.css`, `layout/header.css`, `layout/footer.css` | фон и обои, `.l-page`; верхнее меню и поиск; подвал и `--theme-version` |
 | компоненты | `components/*.css` | `headings`, `buttons`, `forms`, `modals`, `badges`, `cards`, `stats`, `users`, `comments`, `editor`, `pagination` |
 | страницы | `pages/*.css` | `anime` (тайтл, видео, плеер), `forum`, `profile`, `dashboard`, `catalog` (фильтры, сезон), `lists`, `achievements`, `moderation` |
+| наборы | `kits/custom-posters.css` | свои постеры через `--show-default` / `--custom-image` (соглашение css-club; имена и значения по умолчанию не менять) |
 | поздние | `overrides/late.css` | правила, которые обязаны идти после всех модулей; у каждого помечено `/* из <модуль> */` |
 
 - **устройство модуля:** `@media screen and (min-width: 1px) { … }` — общие правила для всех ширин; затем `@media (hover: hover) and (pointer: fine) { … }` — все `:hover`; в конце раздел `/* ----- телефон и узкие экраны ----- */`.
