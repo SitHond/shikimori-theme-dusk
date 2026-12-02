@@ -18,24 +18,63 @@
 
     .b-anime_status_tag,
     .b-badge,
-    .b-new_marker,
-    .b-summary_marker,
-    .b-offtopic_marker,
-    .b-broadcast_marker,
-    .b-spoiler_marker {
+    .b-broadcast_marker {
         filter: saturate(.78) brightness(.92);
     }
+}
 
-    .b-new_marker {
-        color: rgb(var(--cyan-2)) !important;
+/* метки комментариев и редактора: «rip», «sync», «shiki», «18+», «новое», «оффтоп»…
+   у сайта яркие плашки в ::before; здесь тёмный фон, рамка и текст в оттенке метки (--mk) */
+@media screen and (min-width: 1px) {
+    :is(.b-from_rip_marker, .b-synced_marker, .b-shiki_sync_marker, .b-sync_to_shiki_marker,
+        .b-censored_marker, .b-censored_editor_marker, .b-new_marker, .b-offtopic_marker,
+        .b-spoiler_marker, .b-summary_marker) {
+        --mk: var(--accent-2);
+        filter: none;
     }
 
+    .b-from_rip_marker,
+    .b-summary_marker {
+        --mk: var(--green);
+    }
+
+    .b-synced_marker {
+        --mk: var(--yellow);
+    }
+
+    .b-shiki_sync_marker,
+    .b-sync_to_shiki_marker,
+    .b-new_marker {
+        --mk: var(--cyan);
+    }
+
+    .b-censored_marker,
+    .b-censored_editor_marker,
     .b-offtopic_marker {
+        --mk: var(--red);
+    }
+
+    :is(.b-from_rip_marker, .b-synced_marker, .b-shiki_sync_marker, .b-sync_to_shiki_marker,
+        .b-censored_marker, .b-censored_editor_marker, .b-new_marker, .b-offtopic_marker,
+        .b-spoiler_marker, .b-summary_marker)::before {
+        background-color: rgba(var(--mk), .14) !important;
+        border-color: rgba(var(--mk), .4) !important;
+        color: color-mix(in srgb, rgb(var(--mk)) 80%, rgb(var(--text))) !important;
+    }
+
+    :is(.b-from_rip_marker, .b-synced_marker, .b-shiki_sync_marker, .b-sync_to_shiki_marker,
+        .b-censored_marker, .b-censored_editor_marker, .b-new_marker, .b-offtopic_marker,
+        .b-spoiler_marker, .b-summary_marker).off::before {
+        background-color: transparent !important;
+        border-color: rgba(var(--mk), .22) !important;
         color: rgb(var(--text-3)) !important;
     }
 
-    .b-spoiler_marker {
-        color: rgb(var(--warm)) !important;
+    :is(.b-from_rip_marker, .b-synced_marker, .b-shiki_sync_marker, .b-sync_to_shiki_marker,
+        .b-censored_marker, .b-censored_editor_marker, .b-new_marker, .b-offtopic_marker,
+        .b-spoiler_marker, .b-summary_marker):active::before {
+        background-color: rgba(var(--mk), .26) !important;
+        color: rgb(var(--text-strong)) !important;
     }
 }
 
@@ -59,5 +98,13 @@
         background: var(--chip-bg-hover) !important;
         color: var(--chip-text-hover) !important;
         border-color: var(--chip-border-hover) !important;
+    }
+
+    :is(.b-from_rip_marker, .b-synced_marker, .b-shiki_sync_marker, .b-sync_to_shiki_marker,
+        .b-censored_marker, .b-censored_editor_marker, .b-new_marker, .b-offtopic_marker,
+        .b-spoiler_marker, .b-summary_marker):hover::before {
+        background-color: rgba(var(--mk), .24) !important;
+        border-color: rgba(var(--mk), .55) !important;
+        color: rgb(var(--text-strong)) !important;
     }
 }

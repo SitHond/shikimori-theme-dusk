@@ -75,6 +75,70 @@
         border-color: rgba(var(--accent-2), .23) !important;
     }
 
+    /* новый редактор: окно стикеров и цвета (у сайта .popup-content белое), поиск, кнопка закрытия на телефоне */
+    .popup-content {
+        background: var(--plate-bg) !important;
+        color: rgb(var(--text-2)) !important;
+        border: 1px solid var(--line-2);
+        box-shadow: var(--plate-shadow);
+    }
+
+    .popup-content :is(.search, .hex-input) {
+        background-color: var(--field-bg) !important;
+        color: var(--field-text) !important;
+        border-color: var(--field-border) !important;
+    }
+
+    .popup-content :is(.search, .hex-input):focus {
+        border-color: var(--field-focus) !important;
+    }
+
+    .popup-content :is(.subheadline, .not-found) {
+        color: rgb(var(--text-3)) !important;
+    }
+
+    /* подпись «Недавние» — простая строка, без оформления заголовков блоков (components/headings) */
+    .popup-content .subheadline {
+        background: none !important;
+        border: 0 !important;
+        box-shadow: none !important;
+        text-shadow: none !important;
+        padding: 0 !important;
+        line-height: normal !important;
+        text-transform: none;
+    }
+
+    .popup-content .recent {
+        border-bottom-color: var(--line) !important;
+    }
+
+    .popup-content .hex-button {
+        background-color: color-mix(in srgb, rgb(var(--accent)) 28%, rgb(var(--panel))) !important;
+        color: rgb(var(--lilac)) !important;
+    }
+
+    .mobile-close {
+        background: var(--chip-bg) !important;
+        color: var(--chip-text) !important;
+    }
+
+    .b-shiki_editor-v2 .icon:not(.is-disabled) {
+        color: color-mix(in srgb, rgb(var(--lilac)) 80%, rgb(var(--text-2)));
+    }
+
+    .b-shiki_editor-v2 .icon.is-disabled {
+        color: rgb(var(--text-4)) !important;
+    }
+
+    .b-shiki_editor-v2 .icon.is-active {
+        background: rgba(var(--accent), .22) !important;
+    }
+
+    .b-shiki_editor-v2 .icon.is-active.is-button {
+        background-color: rgb(var(--accent)) !important;
+        color: rgb(var(--text-strong)) !important;
+    }
+
     /* блочный спойлер [spoiler_block]: заголовок и содержимое (у сайта #678 и светлый #f3f5f7) */
     .b-spoiler_block > span {
         background-color: color-mix(in srgb, rgb(var(--accent)) 28%, rgb(var(--panel))) !important;

@@ -1,4 +1,4 @@
-/* shiki dusk v0.4.0 — тема и обновления: https://github.com/SitHond/shikimori-theme-dusk */
+/* shiki dusk v0.4.1 — тема и обновления: https://github.com/SitHond/shikimori-theme-dusk */
 /* ===== tokens/palette =====
    палитра темы: исходные цвета (rgb-тройки без rgb()) и родные переменные шикимори.
    свои цвета задаются в site.css внутри той же обёртки @media … { html:root { … } },
@@ -790,24 +790,63 @@
 
     .b-anime_status_tag,
     .b-badge,
-    .b-new_marker,
-    .b-summary_marker,
-    .b-offtopic_marker,
-    .b-broadcast_marker,
-    .b-spoiler_marker {
+    .b-broadcast_marker {
         filter: saturate(.78) brightness(.92);
     }
+}
 
-    .b-new_marker {
-        color: rgb(var(--cyan-2)) !important;
+/* метки комментариев и редактора: «rip», «sync», «shiki», «18+», «новое», «оффтоп»…
+   у сайта яркие плашки в ::before; здесь тёмный фон, рамка и текст в оттенке метки (--mk) */
+@media screen and (min-width: 1px) {
+    :is(.b-from_rip_marker, .b-synced_marker, .b-shiki_sync_marker, .b-sync_to_shiki_marker,
+        .b-censored_marker, .b-censored_editor_marker, .b-new_marker, .b-offtopic_marker,
+        .b-spoiler_marker, .b-summary_marker) {
+        --mk: var(--accent-2);
+        filter: none;
     }
 
+    .b-from_rip_marker,
+    .b-summary_marker {
+        --mk: var(--green);
+    }
+
+    .b-synced_marker {
+        --mk: var(--yellow);
+    }
+
+    .b-shiki_sync_marker,
+    .b-sync_to_shiki_marker,
+    .b-new_marker {
+        --mk: var(--cyan);
+    }
+
+    .b-censored_marker,
+    .b-censored_editor_marker,
     .b-offtopic_marker {
+        --mk: var(--red);
+    }
+
+    :is(.b-from_rip_marker, .b-synced_marker, .b-shiki_sync_marker, .b-sync_to_shiki_marker,
+        .b-censored_marker, .b-censored_editor_marker, .b-new_marker, .b-offtopic_marker,
+        .b-spoiler_marker, .b-summary_marker)::before {
+        background-color: rgba(var(--mk), .14) !important;
+        border-color: rgba(var(--mk), .4) !important;
+        color: color-mix(in srgb, rgb(var(--mk)) 80%, rgb(var(--text))) !important;
+    }
+
+    :is(.b-from_rip_marker, .b-synced_marker, .b-shiki_sync_marker, .b-sync_to_shiki_marker,
+        .b-censored_marker, .b-censored_editor_marker, .b-new_marker, .b-offtopic_marker,
+        .b-spoiler_marker, .b-summary_marker).off::before {
+        background-color: transparent !important;
+        border-color: rgba(var(--mk), .22) !important;
         color: rgb(var(--text-3)) !important;
     }
 
-    .b-spoiler_marker {
-        color: rgb(var(--warm)) !important;
+    :is(.b-from_rip_marker, .b-synced_marker, .b-shiki_sync_marker, .b-sync_to_shiki_marker,
+        .b-censored_marker, .b-censored_editor_marker, .b-new_marker, .b-offtopic_marker,
+        .b-spoiler_marker, .b-summary_marker):active::before {
+        background-color: rgba(var(--mk), .26) !important;
+        color: rgb(var(--text-strong)) !important;
     }
 }
 
@@ -831,6 +870,14 @@
         background: var(--chip-bg-hover) !important;
         color: var(--chip-text-hover) !important;
         border-color: var(--chip-border-hover) !important;
+    }
+
+    :is(.b-from_rip_marker, .b-synced_marker, .b-shiki_sync_marker, .b-sync_to_shiki_marker,
+        .b-censored_marker, .b-censored_editor_marker, .b-new_marker, .b-offtopic_marker,
+        .b-spoiler_marker, .b-summary_marker):hover::before {
+        background-color: rgba(var(--mk), .24) !important;
+        border-color: rgba(var(--mk), .55) !important;
+        color: rgb(var(--text-strong)) !important;
     }
 }
 
@@ -904,10 +951,24 @@
         color: rgb(var(--text-2));
     }
 
-    .b-rate .stars,
+    /* звёзды: слой пустых (.background) тусклый, закрашенные — голубые, под курсором — тёплые.
+       раньше все слои были одного цвета, и при оценке 4 закрашенными выглядели все пять */
+    .b-rate .stars.background,
+    .b-user_rate-history .score-time .stars-container .background {
+        color: rgba(var(--line-tint), .2) !important;
+    }
+
     .b-rate .stars.score,
-    .b-rate .stars.hover {
+    .b-user_rate-history .score-time .stars-container .score {
         color: rgb(var(--stars)) !important;
+    }
+
+    .b-rate .stars.score.hovered {
+        color: rgb(var(--text-4)) !important;
+    }
+
+    .b-rate .stars.hover {
+        color: rgb(var(--warm)) !important;
     }
 
     .b-rate .score-value {
@@ -1183,6 +1244,70 @@
     .b-spoiler_block .content {
         background: rgba(var(--accent), .06) !important;
         border-color: rgba(var(--accent-2), .23) !important;
+    }
+
+    /* новый редактор: окно стикеров и цвета (у сайта .popup-content белое), поиск, кнопка закрытия на телефоне */
+    .popup-content {
+        background: var(--plate-bg) !important;
+        color: rgb(var(--text-2)) !important;
+        border: 1px solid var(--line-2);
+        box-shadow: var(--plate-shadow);
+    }
+
+    .popup-content :is(.search, .hex-input) {
+        background-color: var(--field-bg) !important;
+        color: var(--field-text) !important;
+        border-color: var(--field-border) !important;
+    }
+
+    .popup-content :is(.search, .hex-input):focus {
+        border-color: var(--field-focus) !important;
+    }
+
+    .popup-content :is(.subheadline, .not-found) {
+        color: rgb(var(--text-3)) !important;
+    }
+
+    /* подпись «Недавние» — простая строка, без оформления заголовков блоков (components/headings) */
+    .popup-content .subheadline {
+        background: none !important;
+        border: 0 !important;
+        box-shadow: none !important;
+        text-shadow: none !important;
+        padding: 0 !important;
+        line-height: normal !important;
+        text-transform: none;
+    }
+
+    .popup-content .recent {
+        border-bottom-color: var(--line) !important;
+    }
+
+    .popup-content .hex-button {
+        background-color: color-mix(in srgb, rgb(var(--accent)) 28%, rgb(var(--panel))) !important;
+        color: rgb(var(--lilac)) !important;
+    }
+
+    .mobile-close {
+        background: var(--chip-bg) !important;
+        color: var(--chip-text) !important;
+    }
+
+    .b-shiki_editor-v2 .icon:not(.is-disabled) {
+        color: color-mix(in srgb, rgb(var(--lilac)) 80%, rgb(var(--text-2)));
+    }
+
+    .b-shiki_editor-v2 .icon.is-disabled {
+        color: rgb(var(--text-4)) !important;
+    }
+
+    .b-shiki_editor-v2 .icon.is-active {
+        background: rgba(var(--accent), .22) !important;
+    }
+
+    .b-shiki_editor-v2 .icon.is-active.is-button {
+        background-color: rgb(var(--accent)) !important;
+        color: rgb(var(--text-strong)) !important;
     }
 
     /* блочный спойлер [spoiler_block]: заголовок и содержимое (у сайта #678 и светлый #f3f5f7) */
@@ -2604,7 +2729,7 @@
 @media screen and (min-width: 1px) {
     :root {
         --theme-name: "shiki dusk";
-        --theme-version: "0.4.0";
+        --theme-version: "0.4.1";
     }
 
     .l-footer {

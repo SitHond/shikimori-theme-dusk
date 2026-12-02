@@ -6,10 +6,24 @@
         color: rgb(var(--text-2));
     }
 
-    .b-rate .stars,
+    /* звёзды: слой пустых (.background) тусклый, закрашенные — голубые, под курсором — тёплые.
+       раньше все слои были одного цвета, и при оценке 4 закрашенными выглядели все пять */
+    .b-rate .stars.background,
+    .b-user_rate-history .score-time .stars-container .background {
+        color: rgba(var(--line-tint), .2) !important;
+    }
+
     .b-rate .stars.score,
-    .b-rate .stars.hover {
+    .b-user_rate-history .score-time .stars-container .score {
         color: rgb(var(--stars)) !important;
+    }
+
+    .b-rate .stars.score.hovered {
+        color: rgb(var(--text-4)) !important;
+    }
+
+    .b-rate .stars.hover {
+        color: rgb(var(--warm)) !important;
     }
 
     .b-rate .score-value {
