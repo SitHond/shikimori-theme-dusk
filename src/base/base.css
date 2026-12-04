@@ -73,9 +73,10 @@
     }
 
     /* выделение и прокрутка */
+    /* выделение текста: у сайта персиковое (::selection, ::-moz-selection), закрепляем своё */
     ::selection {
-        color: #fff;
-        background: rgba(var(--accent), .68);
+        color: #fff !important;
+        background: rgba(var(--accent), .68) !important;
     }
 
     ::-webkit-scrollbar {

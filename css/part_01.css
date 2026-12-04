@@ -1,4 +1,4 @@
-/* shiki dusk v0.4.2 — тема и обновления: https://github.com/SitHond/shikimori-theme-dusk */
+/* shiki dusk v0.4.3 — тема и обновления: https://github.com/SitHond/shikimori-theme-dusk */
 /* ===== tokens/palette =====
    палитра темы: исходные цвета (rgb-тройки без rgb()) и родные переменные шикимори.
    свои цвета задаются в site.css внутри той же обёртки @media … { html:root { … } },
@@ -230,9 +230,10 @@
     }
 
     /* выделение и прокрутка */
+    /* выделение текста: у сайта персиковое (::selection, ::-moz-selection), закрепляем своё */
     ::selection {
-        color: #fff;
-        background: rgba(var(--accent), .68);
+        color: #fff !important;
+        background: rgba(var(--accent), .68) !important;
     }
 
     ::-webkit-scrollbar {
@@ -1513,6 +1514,97 @@
         color: var(--chip-text-hover) !important;
     }
 
+    /* релизы визуальной новеллы (/visual_novels/…/releases) */
+    .b-vn_releases .releases-summary {
+        color: rgb(var(--text-3)) !important;
+    }
+
+    .b-vn_releases .releases-lang {
+        background: var(--chip-bg) !important;
+        color: var(--chip-text) !important;
+        border: 1px solid var(--chip-border);
+    }
+
+    .b-vn_releases .releases-lang .size {
+        color: rgb(var(--text-3)) !important;
+    }
+
+    .b-vn_releases .releases-original {
+        background: rgba(var(--warm), .12) !important;
+        color: rgb(var(--warm)) !important;
+    }
+
+    .b-vn_releases .releases-list,
+    .b-vn_release {
+        border-color: var(--line) !important;
+    }
+
+    .b-vn_release[open] > .release-row,
+    .b-vn_release .release-row:active {
+        background: rgba(var(--accent), .14) !important;
+    }
+
+    .b-vn_release .release-date {
+        color: rgb(var(--text-2)) !important;
+    }
+
+    .b-vn_release .release-date.is-upcoming {
+        color: rgb(var(--warm)) !important;
+    }
+
+    .b-vn_release .release-age span {
+        background: var(--chip-bg) !important;
+        color: rgb(var(--text-3)) !important;
+    }
+
+    .b-vn_release .release-age span.is-adult {
+        background: rgba(var(--red), .14) !important;
+        color: rgb(var(--red)) !important;
+    }
+
+    .b-vn_release .release-platform {
+        background: rgba(var(--cyan), .12) !important;
+        color: color-mix(in srgb, rgb(var(--cyan)) 75%, rgb(var(--text))) !important;
+    }
+
+    .b-vn_release .release-title {
+        color: rgb(var(--text)) !important;
+    }
+
+    .b-vn_release:is(.is-mtl, .is-unofficial) .release-title {
+        color: rgb(var(--text-3)) !important;
+    }
+
+    .b-vn_release .release-tag {
+        border-color: var(--line-2) !important;
+        color: rgb(var(--text-3)) !important;
+    }
+
+    .b-vn_release .release-tag:is(.is-partial, .is-trial) {
+        border-color: rgba(var(--cyan), .4) !important;
+        color: rgb(var(--cyan)) !important;
+    }
+
+    .b-vn_release .release-tag.is-warning {
+        border-color: rgba(var(--warm), .4) !important;
+        color: rgb(var(--warm)) !important;
+    }
+
+    .b-vn_release .release-tag.is-free {
+        border-color: rgba(var(--green), .45) !important;
+        color: rgb(var(--green)) !important;
+    }
+
+    .b-vn_release .release-details dt,
+    .b-vn_release .release-links .is-vndb {
+        color: rgb(var(--text-3)) !important;
+    }
+
+    .b-vn_release .release-details dd,
+    .b-vn_release .release-notes {
+        color: rgb(var(--text-2)) !important;
+    }
+
     /* свои теги тайтла (shikimori.rip) */
     .tag-list .tag-chip {
         background: var(--chip-bg) !important;
@@ -1644,6 +1736,20 @@
 }
 
 @media (hover: hover) and (pointer: fine) {
+    .b-vn_release .release-row:hover {
+        background: rgba(var(--accent), .1) !important;
+    }
+
+    .b-vn_releases .releases-lang:hover {
+        background: var(--chip-bg-hover) !important;
+        color: var(--chip-text-hover) !important;
+        border-color: var(--chip-border-hover);
+    }
+
+    .b-vn_releases .releases-lang:hover .size {
+        color: rgb(var(--text-2)) !important;
+    }
+
     .b-platform-tag:hover,
     .b-genre-tag:hover {
         background: var(--chip-bg-hover) !important;
@@ -2776,7 +2882,7 @@
 @media screen and (min-width: 1px) {
     :root {
         --theme-name: "shiki dusk";
-        --theme-version: "0.4.2";
+        --theme-version: "0.4.3";
     }
 
     .l-footer {
