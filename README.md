@@ -39,7 +39,7 @@
 
 ## Overview
 
-A dark theme for [ShikiRIP](https://shiki.rip) and [Shiki](https://shikimori.io): violet dusk, a warm lamp glow under the cursor and cool blue accents. Works on desktop and mobile and installs as a single style in the site's appearance settings. Current version: **v0.4.1**.
+A dark theme for [ShikiRIP](https://shiki.rip) and [Shiki](https://shikimori.io): violet dusk, a warm lamp glow under the cursor and cool blue accents. Works on desktop and mobile and installs as a single style in the site's appearance settings. Current version: **v0.4.2**.
 
 <table>
   <tr>
@@ -71,19 +71,19 @@ A dark theme for [ShikiRIP](https://shiki.rip) and [Shiki](https://shikimori.io)
 ### Download
 
 1. Open your profile → «Настройки» (Settings) → «Внешний вид сайта» (Site appearance).
-2. Open the [site.css](https://github.com/SitHond/shikimori-theme-dusk/blob/v0.4.1/site.css) file, copy it **in full** (the copy button above the code on the right) and paste it into the style field, replacing what was there.
+2. Open the [site.css](https://github.com/SitHond/shikimori-theme-dusk/blob/v0.4.2/site.css) file, copy it **in full** (the copy button above the code on the right) and paste it into the style field, replacing what was there.
 3. Click «Сохранить» (Save) and reload the page (Ctrl+Shift+R; on a phone, a cache-bypassing reload if available).
 
 The key parts of site.css are two import lines and the palette block («Палитра»):
 
 ```css
 @import url("https://css-club.web.app/css/CodeMirror_dark.css");
-@import url("https://raw.githubusercontent.com/SitHond/shikimori-theme-dusk/v0.4.1/css/part_01.css");
+@import url("https://raw.githubusercontent.com/SitHond/shikimori-theme-dusk/v0.4.2/css/part_01.css");
 ```
 
 ### Updating
 
-When a new version is out, replace `v0.4.1` in the `@import` line with the new number from the [Releases](https://github.com/SitHond/shikimori-theme-dusk/releases) page. Your palette, if you changed it, stays as is.
+When a new version is out, replace `v0.4.2` in the `@import` line with the new number from the [Releases](https://github.com/SitHond/shikimori-theme-dusk/releases) page. Your palette, if you changed it, stays as is.
 
 ### Build from source
 

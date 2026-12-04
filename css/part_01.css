@@ -1,4 +1,4 @@
-/* shiki dusk v0.4.1 — тема и обновления: https://github.com/SitHond/shikimori-theme-dusk */
+/* shiki dusk v0.4.2 — тема и обновления: https://github.com/SitHond/shikimori-theme-dusk */
 /* ===== tokens/palette =====
    палитра темы: исходные цвета (rgb-тройки без rgb()) и родные переменные шикимори.
    свои цвета задаются в site.css внутри той же обёртки @media … { html:root { … } },
@@ -1963,52 +1963,99 @@
         color: color-mix(in srgb, rgb(var(--cyan)) 70%, rgb(var(--cyan-2))) !important;
     }
 
-    /* топ отзывов: карточки остаются пастельными, поэтому текст в них тёмный (числами намеренно) */
-    .p-dashboards-show .review-slide,
+    /* топ отзывов: тёмные карточки с лёгким оттенком своего цвета (у сайта пастельные #e6f4ea / #fff8e1 / #ffebee) */
+    .p-dashboards-show .review-slide {
+        --slide-hue: var(--accent-2);
+        --slide-bg: color-mix(in srgb, rgb(var(--slide-hue)) 7%, rgb(var(--surface)));
+        background-color: var(--slide-bg) !important;
+        border: 1px solid rgba(var(--slide-hue), .22);
+        color: rgb(var(--text-2)) !important;
+    }
+
+    .p-dashboards-show .review-slide.color-0 {
+        --slide-hue: var(--green);
+    }
+
+    .p-dashboards-show .review-slide.color-1 {
+        --slide-hue: var(--yellow);
+    }
+
+    .p-dashboards-show .review-slide.color-2 {
+        --slide-hue: var(--red);
+    }
+
     .p-dashboards-show .review-slide .b-review-topic,
     .p-dashboards-show .review-slide .b-review-topic .body,
     .p-dashboards-show .review-slide .b-review-topic .body * {
-        color: #5b5365 !important;
+        color: rgb(var(--text-2)) !important;
     }
 
     .p-dashboards-show .review-slide .mini-review-author,
     .p-dashboards-show .review-slide .about,
     .p-dashboards-show .review-slide .about > span {
-        color: #514a59 !important;
+        color: rgb(var(--text)) !important;
     }
 
     .p-dashboards-show .review-slide .mini-review-eyebrow {
-        color: #756d7d !important;
+        color: rgb(var(--text-3)) !important;
     }
 
     .p-dashboards-show .review-slide .mini-review-title,
     .p-dashboards-show .review-slide .b-review-topic .title,
     .p-dashboards-show .review-slide .b-review-topic .title a,
     .p-dashboards-show .review-slide .b-topic-preview .name {
-        color: #075f9b !important;
+        color: rgb(var(--accent-2)) !important;
     }
 
     .p-dashboards-show .review-slide .b-review-topic .body a,
     .p-dashboards-show .review-slide .b-review-topic .body .b-link {
-        color: #176a9d !important;
+        color: rgb(var(--link)) !important;
     }
 
     .p-dashboards-show .review-slide .b-height_shortener .expand,
     .p-dashboards-show .review-slide .b-height_shortener .expand span {
-        color: #176a9d !important;
-        border-bottom-color: rgba(23, 106, 157, .32) !important;
+        color: rgb(var(--link)) !important;
+        border-bottom-color: rgba(var(--link), .32) !important;
     }
 
-    .p-dashboards-show .review-slide.color-0 .b-height_shortener .shade {
-        background-image: linear-gradient(rgba(230, 244, 234, 0), #e6f4ea) !important;
+    /* затенение над «читать дальше» — в цвет карточки */
+    .p-dashboards-show .review-slide .b-height_shortener .shade {
+        background-image: linear-gradient(transparent, var(--slide-bg)) !important;
     }
 
-    .p-dashboards-show .review-slide.color-1 .b-height_shortener .shade {
-        background-image: linear-gradient(rgba(255, 248, 225, 0), #fff8e1) !important;
+    /* разделитель под заголовком и блок оценок «👎 16 / 64» */
+    .p-dashboards-show .review-slide .review-separator {
+        background: rgba(var(--slide-hue), .2) !important;
     }
 
-    .p-dashboards-show .review-slide.color-2 .b-height_shortener .shade {
-        background-image: linear-gradient(rgba(255, 235, 238, 0), #ffebee) !important;
+    .p-dashboards-show .review-slide .mini-review-score {
+        background: rgba(var(--bg), .35) !important;
+        border-color: rgba(var(--slide-hue), .28) !important;
+    }
+
+    .p-dashboards-show .review-slide .mini-review-score .opinion {
+        border-color: rgba(var(--slide-hue), .28) !important;
+    }
+
+    .p-dashboards-show .review-slide .mini-review-score .opinion.positive {
+        color: rgb(var(--green)) !important;
+    }
+
+    .p-dashboards-show .review-slide .mini-review-score .opinion.neutral {
+        color: rgb(var(--cyan)) !important;
+    }
+
+    .p-dashboards-show .review-slide .mini-review-score .opinion.negative {
+        color: rgb(var(--red)) !important;
+    }
+
+    /* края карусели: у сайта белая дымка */
+    .p-dashboards-show .top-reviews-carousel::before {
+        background: linear-gradient(to right, rgba(var(--page), .95), rgba(var(--page), 0)) !important;
+    }
+
+    .p-dashboards-show .top-reviews-carousel::after {
+        background: linear-gradient(to left, rgba(var(--page), .95), rgba(var(--page), 0)) !important;
     }
 }
 
@@ -2729,7 +2776,7 @@
 @media screen and (min-width: 1px) {
     :root {
         --theme-name: "shiki dusk";
-        --theme-version: "0.4.1";
+        --theme-version: "0.4.2";
     }
 
     .l-footer {
