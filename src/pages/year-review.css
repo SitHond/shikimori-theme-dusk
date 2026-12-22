@@ -1,0 +1,354 @@
+/* ===== pages/year-review =====
+   итоги года (/year-review/2026 и личные итоги): у сайта светлые панели #f6f9fb, белые плитки
+   и синие акценты #1d78b7. здесь — тёмные панели темы и фиолетовые акценты.
+   блоки с картинкой или «ночным» фоном (.is-image, .is-night) сайт уже делает тёмными — их не трогаем. */
+
+@media screen and (min-width: 1px) {
+    .b-year_review {
+        --yr-accent: var(--accent-2);
+        --yr-panel: color-mix(in srgb, rgb(var(--accent)) 6%, rgb(var(--surface)));
+        color: rgb(var(--text-2));
+    }
+
+    /* шапка «2026» */
+    .b-year_review .b-yr_hero:not(.is-image):not(.is-night),
+    .b-year_review .b-yr_section.is-finale {
+        background:
+            radial-gradient(120% 140% at 50% 0%, rgba(var(--accent), .22) 0%, rgba(var(--accent), 0) 60%),
+            var(--yr-panel) !important;
+        border: 1px solid var(--line);
+    }
+
+    .b-year_review .b-yr_section.is-finale {
+        background:
+            radial-gradient(120% 140% at 50% 100%, rgba(var(--accent), .22) 0%, rgba(var(--accent), 0) 60%),
+            var(--yr-panel) !important;
+    }
+
+    .b-year_review .b-yr_hero:not(.is-image):not(.is-night) .b-yr_hero-number {
+        background: linear-gradient(180deg, rgb(var(--lilac)) 0%, rgb(var(--accent)) 100%) !important;
+        -webkit-background-clip: text !important;
+        background-clip: text !important;
+        color: transparent !important;
+    }
+
+    .b-year_review .b-yr_hero:not(.is-image):not(.is-night) :is(.b-yr_hero-eyebrow, .b-yr_hero-lead) {
+        color: rgb(var(--text-3)) !important;
+    }
+
+    .b-year_review .b-yr_hero:not(.is-image):not(.is-night) .b-yr_hero-nav,
+    .b-year_review .b-yr_hero-control {
+        background: var(--chip-bg) !important;
+        border-color: var(--chip-border) !important;
+        color: var(--chip-text) !important;
+    }
+
+    .b-year_review .b-yr_hero-nav.is-disabled {
+        color: rgb(var(--text-4)) !important;
+    }
+
+    .b-year_review .b-yr_hero-error {
+        background: rgba(var(--red), .14) !important;
+        color: rgb(var(--red)) !important;
+    }
+
+    a.b-yr_night-credits {
+        color: rgb(var(--text-3)) !important;
+    }
+
+    /* заголовки разделов */
+    .b-year_review .b-yr_section-head,
+    .b-year_review .b-yr_computing {
+        border-top-color: rgb(var(--accent)) !important;
+    }
+
+    .b-year_review .b-yr_section-index {
+        color: rgb(var(--yr-accent)) !important;
+    }
+
+    .b-year_review :is(.b-yr_section-hint, .b-yr_block-hint, .b-yr_panel-note, .b-yr_computing-hint, .b-yr_nothing) {
+        color: rgb(var(--text-3)) !important;
+    }
+
+    /* плитки «комментарии / рецензии / …» и панели под ними */
+    .b-year_review .b-yr_tile {
+        background: var(--yr-panel) !important;
+        border-color: var(--line) !important;
+    }
+
+    .b-year_review .b-yr_tile.is-active {
+        border-color: rgb(var(--accent)) !important;
+        box-shadow: 0 6px 20px -10px rgba(var(--accent), .7) !important;
+    }
+
+    .b-year_review .b-yr_tile-label {
+        color: rgb(var(--text-3)) !important;
+    }
+
+    .b-year_review .b-yr_tile.is-active .b-yr_tile-label {
+        color: rgb(var(--yr-accent)) !important;
+    }
+
+    .b-year_review .b-yr_tile-spark span {
+        background: rgba(var(--accent), .4) !important;
+    }
+
+    .b-year_review .b-yr_tile.is-active .b-yr_tile-spark span {
+        background: rgb(var(--accent)) !important;
+    }
+
+    .b-year_review :is(.b-yr_panel, .b-yr_gaps-columns, .b-yr_watched-fact, .b-yr_user-fact, .b-yr_user-compared,
+        .b-yr_compare-row, .b-yr_taste-card, .b-yr_timeline-more, .b-yr_user-sync) {
+        background: var(--yr-panel) !important;
+        color: rgb(var(--text-2));
+    }
+
+    .b-year_review .b-yr_user-sync {
+        border-color: rgba(var(--accent-2), .4) !important;
+    }
+
+    .b-year_review .b-yr_best-card {
+        background: var(--yr-panel) !important;
+        border-color: var(--line) !important;
+    }
+
+    .b-year_review :is(h4.b-yr_panel-title, .b-yr_months-title, .b-yr_taste-label, .b-yr_best-type, .b-yr_share-label) {
+        color: rgb(var(--text-3)) !important;
+    }
+
+    /* большие плашки с итогом (у сайта синий градиент) */
+    .b-year_review :is(.b-yr_watched-main, .b-yr_user-total, .b-yr_overview-total) {
+        background: linear-gradient(135deg, color-mix(in srgb, rgb(var(--accent)) 70%, black) 0%, rgb(var(--accent)) 100%) !important;
+        color: rgb(var(--text-strong)) !important;
+    }
+
+    /* цифры, места и ссылки — фиолетовым вместо синего */
+    .b-year_review :is(.b-yr_watched-value, .b-yr_user-fact-value, .b-yr_user-fact-title, .b-yr_taste-name, .b-yr_best-title) {
+        color: rgb(var(--yr-accent)) !important;
+    }
+
+    .b-year_review :is(.b-yr_watched-caption, .b-yr_user-fact-label, .b-yr_rated-meta, .b-yr_rated-meta a,
+        .b-yr_poster-metric, .b-yr_gaps-legend, .b-yr_eras-hint, .b-yr_eras-site, .b-yr_timeline-hours, .b-yr_share-hint,
+        .b-yr_compare-median-label, .b-yr_months-label) {
+        color: rgb(var(--text-3)) !important;
+    }
+
+    .b-year_review .b-yr_user-fact-hint {
+        color: rgb(var(--text-4)) !important;
+    }
+
+    .b-year_review :is(.b-yr_user-count, .b-yr_bar-value, .b-yr_months-value, .b-yr_gap-diff, .b-yr_eras-percent,
+        .b-yr_taste-meta, .b-yr_user-identity) {
+        color: rgb(var(--text)) !important;
+    }
+
+    .b-year_review :is(.b-yr_rated-rank, .b-yr_user-rank, .b-yr_bar-rank) {
+        color: rgb(var(--text-4)) !important;
+    }
+
+    .b-year_review li:first-child :is(.b-yr_rated-rank, .b-yr_user-rank, .b-yr_bar-rank) {
+        color: rgb(var(--warm)) !important;
+    }
+
+    .b-year_review .b-yr_rated-item + .b-yr_rated-item,
+    .b-year_review .b-yr_eras-item + .b-yr_eras-item {
+        border-top-color: var(--line) !important;
+    }
+
+    /* полосы, графики, шкалы */
+    .b-year_review :is(.b-yr_user-track, .b-yr_bar-track, .b-yr_compare-track) {
+        background: rgb(var(--deep)) !important;
+    }
+
+    .b-year_review :is(.b-yr_user-fill, .b-yr_bar-fill, .b-yr_months-bar) {
+        background: rgb(var(--accent)) !important;
+    }
+
+    .b-year_review .b-yr_months-column.is-hovered .b-yr_months-bar {
+        background: rgb(var(--accent-2)) !important;
+    }
+
+    .b-year_review .b-yr_compare-fill {
+        background: linear-gradient(90deg, rgb(var(--accent)) 0%, rgb(var(--accent-2)) 100%) !important;
+    }
+
+    .b-year_review .b-yr_compare-median {
+        border-bottom-color: rgb(var(--text-2)) !important;
+    }
+
+    .b-year_review .b-yr_months-plot {
+        border-bottom-color: var(--line) !important;
+    }
+
+    .b-year_review .b-yr_gap-scale::before {
+        background: var(--line-2) !important;
+    }
+
+    .b-year_review .b-yr_gap-link {
+        background: rgba(var(--accent), .4) !important;
+    }
+
+    .b-year_review .b-yr_gap-dot {
+        border-color: var(--yr-panel) !important;
+    }
+
+    .b-year_review :is(.b-yr_gap-dot.is-shiki, .b-yr_gaps-key.is-shiki::before) {
+        background: rgb(var(--accent-2)) !important;
+    }
+
+    .b-year_review :is(.b-yr_gap-dot.is-mal, .b-yr_gaps-key.is-mal::before) {
+        background: rgb(var(--text-3)) !important;
+    }
+
+    .b-year_review .b-yr_gap-values .is-shiki {
+        color: rgb(var(--accent-2)) !important;
+    }
+
+    .b-year_review .b-yr_gap-values .is-mal {
+        color: rgb(var(--text-3)) !important;
+    }
+
+    .b-year_review .b-yr_eras-swatch.is-new {
+        background: rgb(var(--accent)) !important;
+    }
+
+    .b-year_review .b-yr_eras-swatch.is-recent {
+        background: rgb(var(--warm)) !important;
+    }
+
+    .b-year_review .b-yr_eras-swatch.is-classic {
+        background: rgb(var(--text-3)) !important;
+    }
+
+    /* оценки в рецензиях и счётчики */
+    .b-year_review .b-yr_opinion.is-positive,
+    .b-year_review .b-yr_stat.is-up {
+        background: rgba(var(--green), .14) !important;
+        color: rgb(var(--green)) !important;
+    }
+
+    .b-year_review .b-yr_opinion.is-neutral {
+        background: var(--chip-bg) !important;
+        color: rgb(var(--text-3)) !important;
+    }
+
+    .b-year_review .b-yr_opinion.is-negative,
+    .b-year_review .b-yr_stat.is-down {
+        background: rgba(var(--red), .14) !important;
+        color: rgb(var(--red)) !important;
+    }
+
+    .b-year_review .b-yr_stat.is-comments {
+        background: rgba(var(--accent), .18) !important;
+        color: rgb(var(--yr-accent)) !important;
+    }
+
+    /* переключатель «аниме / манга» */
+    .b-year_review .b-yr_switch {
+        background: var(--chip-bg) !important;
+    }
+
+    .b-year_review .b-yr_switch-thumb {
+        background: rgb(var(--accent)) !important;
+        box-shadow: none !important;
+    }
+
+    .b-year_review .b-yr_switch-option {
+        color: rgb(var(--text-3)) !important;
+    }
+
+    .b-year_review .b-yr_switch-option.is-active {
+        color: rgb(var(--text-strong)) !important;
+    }
+
+    /* постеры, таймлайн, достижения */
+    .b-year_review :is(.b-yr_poster-image, .b-yr_timeline-poster a, .b-yr_taste-poster, .b-yr_share-preview img) {
+        background: rgb(var(--deep)) !important;
+    }
+
+    .b-year_review .b-yr_timeline-month::before {
+        background: rgb(var(--accent)) !important;
+        border-color: rgb(var(--page)) !important;
+    }
+
+    .b-year_review .b-yr_timeline-month::after {
+        border-left-color: rgba(var(--accent-2), .45) !important;
+    }
+
+    .b-year_review .b-yr_timeline-score {
+        background: rgba(var(--surface), .92) !important;
+        color: rgb(var(--text)) !important;
+    }
+
+    .b-year_review .b-yr_achievement-image {
+        border-color: var(--line-2) !important;
+    }
+
+    /* кнопки «поделиться», «на сайт», «синхронизировать» */
+    .b-year_review :is(.b-yr_user-share, .b-yr_user-sync-button, .b-yr_share-copy) {
+        background: rgb(var(--accent)) !important;
+        border-color: rgb(var(--accent)) !important;
+        color: rgb(var(--text-strong)) !important;
+    }
+
+    .b-year_review :is(.b-yr_user-site, .b-yr_share-download) {
+        background: var(--chip-bg) !important;
+        border-color: rgba(var(--accent-2), .4) !important;
+        color: var(--chip-text) !important;
+    }
+
+    /* окно «поделиться» */
+    .b-year_review .b-yr_share-dialog {
+        background: var(--plate-bg) !important;
+        color: rgb(var(--text-2)) !important;
+        border: 1px solid var(--line-2);
+    }
+
+    .b-year_review .b-yr_share-close {
+        background: var(--chip-bg) !important;
+        color: rgb(var(--text-2)) !important;
+    }
+
+    .b-year_review .b-yr_share-link input {
+        background: var(--field-bg) !important;
+        color: var(--field-text) !important;
+        border-color: var(--field-border) !important;
+    }
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .b-year_review .b-yr_hero:not(.is-image):not(.is-night) .b-yr_hero-nav:not(.is-disabled):hover,
+    .b-year_review .b-yr_hero-control:hover,
+    .b-year_review .b-yr_stat.is-comments:hover {
+        background: rgb(var(--accent)) !important;
+        border-color: rgb(var(--accent)) !important;
+        color: rgb(var(--text-strong)) !important;
+    }
+
+    .b-year_review .b-yr_tile:hover:not(.is-active),
+    .b-year_review .b-yr_best-card:hover {
+        border-color: rgba(var(--accent-2), .5) !important;
+    }
+
+    .b-year_review .b-yr_bar:hover {
+        background: var(--yr-panel) !important;
+    }
+
+    .b-year_review .b-yr_bar:hover .b-yr_bar-fill {
+        background: rgb(var(--accent-2)) !important;
+    }
+
+    .b-year_review .b-yr_rated-meta a:hover,
+    .b-year_review .b-yr_user-identity:hover,
+    .b-year_review .b-yr_taste-card:hover .b-yr_taste-name,
+    .b-year_review .b-yr_user-fact.is-link:hover .b-yr_user-fact-title,
+    a.b-yr_night-credits:hover {
+        color: rgb(var(--warm)) !important;
+    }
+
+    .b-year_review :is(.b-yr_user-share, .b-yr_user-sync-button):hover,
+    .b-year_review :is(.b-yr_user-site, .b-yr_share-download):hover {
+        background: var(--btn-bg-hover) !important;
+        color: var(--btn-text-hover) !important;
+    }
+}

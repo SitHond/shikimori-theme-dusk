@@ -66,6 +66,46 @@
         border-top-color: rgb(var(--text-3)) !important;
     }
 
+    .b-checkbox-dropdown.has-value .b-checkbox-dropdown_trigger {
+        color: var(--field-text) !important;
+    }
+
+    .b-checkbox-dropdown.open .b-checkbox-dropdown_trigger {
+        border-color: var(--field-focus) !important;
+    }
+
+    /* открытый список с галочками (у сайта белый) */
+    .b-checkbox-dropdown_menu {
+        background: var(--drop-bg) !important;
+        color: rgb(var(--text-2)) !important;
+        border-color: var(--line-2) !important;
+        box-shadow: var(--drop-shadow) !important;
+    }
+
+    .b-checkbox-dropdown_menu label {
+        color: rgb(var(--text-2)) !important;
+    }
+
+    .b-checkbox-dropdown_search {
+        background: var(--field-bg) !important;
+        color: var(--field-text) !important;
+        border-color: var(--field-border) !important;
+    }
+
+    .b-checkbox-dropdown_search:focus {
+        border-color: var(--field-focus) !important;
+    }
+
+    .b-checkbox-dropdown_empty {
+        color: rgb(var(--text-3)) !important;
+    }
+
+    /* значок «?» у жанров и фильтров (у сайта серый квадрат с белым знаком) */
+    .b-question::before {
+        background: var(--chip-bg) !important;
+        color: var(--chip-text) !important;
+    }
+
     .b-checkbox-dropdown_list,
     .vue-tags-input .ti-autocomplete {
         background: var(--drop-bg) !important;
@@ -79,13 +119,17 @@
         border: 1px solid var(--chip-border) !important;
     }
 
-    .mode-toggle > * {
+    .mode-toggle .mode-toggle_option {
         color: rgb(var(--text-3)) !important;
     }
 
-    .mode-toggle > .active,
-    .mode-toggle > .selected {
+    /* бегунок «или / и» (у сайта синий) и подпись выбранного варианта */
+    .mode-toggle .mode-toggle_thumb {
         background: rgb(var(--accent)) !important;
+    }
+
+    .mode-toggle[data-value="or"] .mode-toggle_option-or,
+    .mode-toggle[data-value="and"] .mode-toggle_option-and {
         color: rgb(var(--text-strong)) !important;
     }
 

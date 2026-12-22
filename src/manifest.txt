@@ -20,6 +20,7 @@ pages/forum.css
 pages/profile.css
 pages/dashboard.css
 pages/useful.css
+pages/year-review.css
 pages/catalog.css
 pages/lists.css
 pages/achievements.css

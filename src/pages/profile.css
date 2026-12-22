@@ -71,6 +71,49 @@
     }
 }
 
+/* публикации профиля (/имя/publications): у сайта карточки светло-зелёные / голубые / жёлтые по статусу */
+@media screen and (min-width: 1px) {
+    .b-publications_list .publication {
+        --pub-hue: var(--accent-2);
+        background-color: color-mix(in srgb, rgb(var(--pub-hue)) 6%, rgb(var(--surface))) !important;
+        border-color: rgba(var(--pub-hue), .25) !important;
+        color: rgb(var(--text-2)) !important;
+    }
+
+    .b-publications_list .publication.status-approved {
+        --pub-hue: var(--green);
+    }
+
+    .b-publications_list .publication.status-pending {
+        --pub-hue: var(--cyan);
+    }
+
+    .b-publications_list .publication.status-moderation {
+        --pub-hue: var(--yellow);
+    }
+
+    .b-publications_list .publication-meta,
+    .b-publications_list .publication-meta-item {
+        color: rgb(var(--text-2)) !important;
+    }
+
+    .b-publications_list .publication-meta-item > :first-child {
+        color: rgb(var(--text-3)) !important;
+    }
+
+    .b-publications_list .publication-meta .status-approved {
+        color: rgb(var(--green)) !important;
+    }
+
+    .b-publications_list .publication-meta .status-pending {
+        color: rgb(var(--cyan)) !important;
+    }
+
+    .b-publications_list .publication-meta .status-moderation {
+        color: rgb(var(--yellow)) !important;
+    }
+}
+
 /* ----- телефон и узкие экраны ----- */
 
 @media screen and (max-width: 767px) {

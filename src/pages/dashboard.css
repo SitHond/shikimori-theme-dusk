@@ -73,6 +73,38 @@
         color: color-mix(in srgb, rgb(var(--cyan)) 70%, rgb(var(--cyan-2))) !important;
     }
 
+    /* «мой список» на shikimori.rip: последняя запись (.b-user_rate-history) — статус, эпизоды, полоса прогресса */
+    .b-user_rate-history .title {
+        color: rgb(var(--accent-2)) !important;
+    }
+
+    .b-user_rate-history .status-counter,
+    .b-user_rate-history .status-counter .status {
+        color: rgb(var(--text)) !important;
+    }
+
+    .b-user_rate-history .status-counter .counter,
+    .b-user_rate-history .status-counter .counter span {
+        color: rgb(var(--text-3)) !important;
+    }
+
+    .b-user_rate-history .progress {
+        background: rgb(var(--deep)) !important;
+        border-radius: 3px;
+    }
+
+    .b-user_rate-history .progress .completed {
+        background: rgb(var(--accent)) !important;
+    }
+
+    .b-user_rate-history :is(.score-time time, .action-time time) {
+        color: rgb(var(--text-3)) !important;
+    }
+
+    .b-user_rate-history .action-time .action {
+        color: rgb(var(--text-2)) !important;
+    }
+
     /* топ отзывов: тёмные карточки с лёгким оттенком своего цвета (у сайта пастельные #e6f4ea / #fff8e1 / #ffebee) */
     .p-dashboards-show .review-slide {
         --slide-hue: var(--accent-2);
