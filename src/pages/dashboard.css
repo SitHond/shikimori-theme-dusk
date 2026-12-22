@@ -88,8 +88,9 @@
         color: rgb(var(--text-3)) !important;
     }
 
+    /* пустая дорожка видна и без заполнения (когда эпизодов «???», сайт не рисует .completed) */
     .b-user_rate-history .progress {
-        background: rgb(var(--deep)) !important;
+        background: rgba(var(--accent-2), .22) !important;
         border-radius: 3px;
     }
 

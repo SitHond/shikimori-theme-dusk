@@ -1,4 +1,4 @@
-/* shiki dusk v0.4.4 — тема и обновления: https://github.com/SitHond/shikimori-theme-dusk */
+/* shiki dusk v0.4.5 — тема и обновления: https://github.com/SitHond/shikimori-theme-dusk */
 /* ===== tokens/palette =====
    палитра темы: исходные цвета (rgb-тройки без rgb()) и родные переменные шикимори.
    свои цвета задаются в site.css внутри той же обёртки @media … { html:root { … } },
@@ -707,6 +707,17 @@
         color: color-mix(in srgb, rgb(var(--red)) 55%, white) !important;
     }
 
+    /* зелёный блок формы (страница OAuth-приложения «есть доступ к твоему аккаунту»): у сайта #e2f3e2 */
+    .b-form.green-form {
+        background: color-mix(in srgb, rgb(var(--green)) 7%, rgb(var(--surface))) !important;
+        border: 1px solid rgba(var(--green), .25);
+        color: rgb(var(--text-2)) !important;
+    }
+
+    .b-form.green-form :is(p, li, label, .notice, .subheadline, b, strong) {
+        color: rgb(var(--text-2)) !important;
+    }
+
     .b-errors {
         background: rgba(var(--red), .1) !important;
         border-color: rgba(var(--red), .32) !important;
@@ -1050,6 +1061,46 @@
         border-color: currentColor !important;
     }
 
+    /* пункты раскрытого меню: у сайта все в светлом цвете текущего статуса (голубые, зелёные…) */
+    .b-add_to_list .option {
+        background: var(--drop-bg) !important;
+        color: rgb(var(--text-2)) !important;
+        border-color: var(--line) !important;
+    }
+
+    .b-add_to_list .option .text,
+    .b-add_to_list .option .status-name {
+        color: inherit !important;
+    }
+
+    .b-add_to_list .option:active {
+        background: var(--row-hover) !important;
+        color: rgb(var(--text-strong)) !important;
+    }
+
+    /* свой список — его цветом (--custom-list-color задаёт сайт), «создать» — тёплым, «удалить» — красным */
+    .b-add_to_list .option.custom-list-trigger {
+        background: color-mix(in srgb, var(--custom-list-color, rgb(var(--accent-2))) 14%, rgb(var(--panel))) !important;
+        color: color-mix(in srgb, var(--custom-list-color, rgb(var(--accent-2))) 70%, rgb(var(--text))) !important;
+    }
+
+    .b-add_to_list .option.create-custom-list-trigger {
+        background: rgba(var(--warm), .1) !important;
+        color: rgb(var(--warm)) !important;
+    }
+
+    .b-add_to_list .expanded-options .remove-trigger,
+    .b-add_to_list .expanded-options .remove-trigger .text {
+        color: rgb(var(--red)) !important;
+    }
+
+    /* у своего списка (класс .custom на кнопке) — тот же цвет */
+    .b-add_to_list.custom .trigger {
+        background: color-mix(in srgb, var(--custom-list-color, rgb(var(--accent-2))) 16%, rgb(var(--panel))) !important;
+        color: color-mix(in srgb, var(--custom-list-color, rgb(var(--accent-2))) 70%, rgb(var(--text))) !important;
+        border-color: color-mix(in srgb, var(--custom-list-color, rgb(var(--accent-2))) 40%, transparent) !important;
+    }
+
     .b-add_to_list .expanded-options {
         background: var(--drop-bg) !important;
         color: rgb(var(--text-2)) !important;
@@ -1084,6 +1135,11 @@
 }
 
 @media (hover: hover) and (pointer: fine) {
+    .b-add_to_list .option:hover {
+        background: var(--row-hover) !important;
+        color: rgb(var(--text-strong)) !important;
+    }
+
     .b-add_to_list .trigger:hover {
         background: rgba(var(--rate-hue), .22) !important;
         color: rgb(var(--text-strong)) !important;
@@ -2127,8 +2183,9 @@
         color: rgb(var(--text-3)) !important;
     }
 
+    /* пустая дорожка видна и без заполнения (когда эпизодов «???», сайт не рисует .completed) */
     .b-user_rate-history .progress {
-        background: rgb(var(--deep)) !important;
+        background: rgba(var(--accent-2), .22) !important;
         border-radius: 3px;
     }
 
@@ -3356,7 +3413,7 @@
 @media screen and (min-width: 1px) {
     :root {
         --theme-name: "shiki dusk";
-        --theme-version: "0.4.4";
+        --theme-version: "0.4.5";
     }
 
     .l-footer {

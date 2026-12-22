@@ -57,6 +57,17 @@
         color: color-mix(in srgb, rgb(var(--red)) 55%, white) !important;
     }
 
+    /* зелёный блок формы (страница OAuth-приложения «есть доступ к твоему аккаунту»): у сайта #e2f3e2 */
+    .b-form.green-form {
+        background: color-mix(in srgb, rgb(var(--green)) 7%, rgb(var(--surface))) !important;
+        border: 1px solid rgba(var(--green), .25);
+        color: rgb(var(--text-2)) !important;
+    }
+
+    .b-form.green-form :is(p, li, label, .notice, .subheadline, b, strong) {
+        color: rgb(var(--text-2)) !important;
+    }
+
     .b-errors {
         background: rgba(var(--red), .1) !important;
         border-color: rgba(var(--red), .32) !important;
